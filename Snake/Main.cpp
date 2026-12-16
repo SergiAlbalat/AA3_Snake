@@ -3,7 +3,8 @@
 #include <iostream>
 #include <thread>
 #include <chrono>
-
+#include "Movement.h"
+#include "Keyboard.h"
 void main() {
 
     bool bGameOver = false;
@@ -11,8 +12,8 @@ void main() {
     //While game is not over execute game loop
     while (!bGameOver) {
 
-        std::cout << "a" << std::endl;
         //Sleep main thread to control game speed execution
         std::this_thread::sleep_for(std::chrono::milliseconds(FRAME_RATE));
+        CheckMovement();
     }
 }
