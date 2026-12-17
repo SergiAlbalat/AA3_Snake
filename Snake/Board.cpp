@@ -1,7 +1,14 @@
 #include <iostream>
+#include <stdlib.h>
+#include <time.h>
 #include "Board.h"
 #include "Config.h"
+#include "Math.h"
 
+
+/// <summary>
+/// Funcion que imprime por pantalla el tablero.
+/// </summary>
 void PrintBoard() {
 	//TextConstants
 	const std::string HORIZONTAL_BORDER = "-";
@@ -21,4 +28,47 @@ void PrintBoard() {
 		}
 		std::cout << std::endl;
 	}
+}
+
+/// <summary>
+/// Funcion que devuelve la posicion del centro del tablero
+/// </summary>
+/// <returns>Coordenadas del centro del tablero</returns>
+std::pair<short, short> GetBoardCenter() {
+	std::pair<short, short> coords;
+
+	coords.first = HEIGHT / 2;
+	coords.second = WIDTH / 2;
+
+	return coords;
+}
+
+/// <summary>
+/// Funcion que comprueba si una posicion del tablero esta en el borde.
+/// </summary>
+/// <param name="coords">Coordenadas que debe comprobar</param>
+/// <returns>Resultado de la comprovacion</returns>
+bool CheckBorderPosition(std::pair<short, short> coords) {
+	return (!NumberInRange(coords.first, 1, HEIGHT - 2) && !NumberInRange(coords.second, 1, WIDTH - 2));
+}
+
+/// <summary>
+/// Funcion para obtener una posicion aleatoria del tablero
+/// </summary>
+/// <returns>Coordenadas de la posicion obtenida</returns>
+std::pair<short, short> GetBoardRandomPosition() {
+	//inicializar random
+	srand(time(NULL));
+
+	std::pair<short, short> coords;
+	
+	coords.first = rand() % HEIGHT;
+	coords.second = rand() % WIDTH;
+
+	//Controlar que la posicion no es un borde
+	if (CheckBorderPosition(coords)) {
+		coords = GetBoardRandomPosition();
+	}
+
+	return coords;
 }
