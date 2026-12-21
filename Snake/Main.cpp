@@ -5,6 +5,7 @@
 #include <chrono>
 #include "Movement.h"
 #include "Keyboard.h"
+#include "Player.h"
 void main() {
 
     bool bGameOver = false;
