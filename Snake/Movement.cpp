@@ -2,19 +2,19 @@
 #include "Movement.h"
 #include "Keyboard.h"
 void WMovement() {
-	std::cout << "w" << std::endl;
+	//std::cout << "w" << std::endl;
 	return;
 }
 void AMovement() {
-	std::cout << "a" << std::endl;
+	//std::cout << "a" << std::endl;
 	return;
 }
 void DMovement() {
-	std::cout << "d" << std::endl;
+	//std::cout << "d" << std::endl;
 	return;
 }
 void SMovement() {
-	std::cout << "s" << std::endl;
+	//std::cout << "s" << std::endl;
 	return;
 }
 void CheckMovement() {

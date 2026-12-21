@@ -14,6 +14,6 @@ void main() {
 
         //Sleep main thread to control game speed execution
         std::this_thread::sleep_for(std::chrono::milliseconds(FRAME_RATE));
-        CheckMovement();
+        //CheckMovement();
     }
 }
