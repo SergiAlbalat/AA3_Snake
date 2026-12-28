@@ -9,7 +9,8 @@
 void main() {
 
     bool bGameOver = false;
-
+    std::vector<Position> player;
+    InitializePlayer(player);
     //While game is not over execute game loop
     while (!bGameOver) {
 
