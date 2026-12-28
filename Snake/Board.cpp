@@ -9,7 +9,7 @@
 /// <summary>
 /// Funcion que imprime por pantalla el tablero.
 /// </summary>
-void PrintBoard() {
+void PrintBoard(std::pair<short, short> applePosition) {
 	//TextConstants
 	const std::string HORIZONTAL_BORDER = "-";
 	const std::string VERTICAL_BORDER = "|";
@@ -21,6 +21,9 @@ void PrintBoard() {
 			}
 			else if (j == 0 || j == WIDTH - 1) {
 				std::cout << VERTICAL_BORDER;
+			}
+			else if (applePosition.first == i && applePosition.second == j) {
+				std::cout << "O";
 			}
 			else {
 				std::cout << " ";
@@ -49,7 +52,7 @@ std::pair<short, short> GetBoardCenter() {
 /// <param name="coords">Coordenadas que debe comprobar</param>
 /// <returns>Resultado de la comprovacion</returns>
 bool CheckBorderPosition(std::pair<short, short> coords) {
-	return (!NumberInRange(coords.first, 1, HEIGHT - 2) && !NumberInRange(coords.second, 1, WIDTH - 2));
+	return (!NumberInRange(coords.first, 1, HEIGHT - 2) || !NumberInRange(coords.second, 1, WIDTH - 2));
 }
 
 /// <summary>
@@ -57,18 +60,13 @@ bool CheckBorderPosition(std::pair<short, short> coords) {
 /// </summary>
 /// <returns>Coordenadas de la posicion obtenida</returns>
 std::pair<short, short> GetBoardRandomPosition() {
-	//inicializar random
-	srand(time(NULL));
 
 	std::pair<short, short> coords;
 	
-	coords.first = rand() % HEIGHT;
-	coords.second = rand() % WIDTH;
-
-	//Controlar que la posicion no es un borde
-	if (CheckBorderPosition(coords)) {
-		coords = GetBoardRandomPosition();
-	}
+	do {
+		coords.first = rand() % HEIGHT;
+		coords.second = rand() % WIDTH;
+	} while (CheckBorderPosition(coords)); //Para controlar que la posicion no es un borde
 
 	return coords;
 }
