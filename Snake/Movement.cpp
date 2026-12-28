@@ -1,33 +1,33 @@
 #include <iostream>
 #include "Movement.h"
 #include "Keyboard.h"
-void WMovement() {
-	//std::cout << "w" << std::endl;
-	return;
+#include "Config.h"
+
+/// <summary>
+/// Funcion para comprobar si alguna tecla esta pulsada.
+/// </summary>
+/// <returns>True=Tecla pulsada False=No hay tecla pulsada</returns>
+bool CheckMovement() {
+	return IsWPressed || IsSPressed || IsAPressed || IsDPressed;
 }
-void AMovement() {
-	//std::cout << "a" << std::endl;
-	return;
-}
-void DMovement() {
-	//std::cout << "d" << std::endl;
-	return;
-}
-void SMovement() {
-	//std::cout << "s" << std::endl;
-	return;
-}
-void CheckMovement() {
-	if (IsWPressed()) {
-		WMovement();
+
+/// <summary>
+/// Funcion para ver que tecla esta pulsada, hay prioridad entre ellas en el siguiente orden: W, S, A, D
+/// </summary>
+/// <param name="lastDirection">Ultima direccion en la que la serpiente va para evitar giros de 180 grados</param>
+/// <returns>Devuelve 1 si es W, 2 si es S, 3 si es A y 4 si es D</returns>
+short CheckKey(short lastDirection) {
+	if (IsWPressed && lastDirection != DOWN) {
+		return UP;
 	}
-	else if(IsAPressed()) {
-		AMovement();
+	if (IsSPressed && lastDirection != UP) {
+		return DOWN;
 	}
-	else if (IsDPressed()) {
-		DMovement();
+	if (IsAPressed && lastDirection != RIGHT) {
+		return LEFT;
 	}
-	else if (IsSPressed()) {
-		SMovement();
+	if (IsDPressed && lastDirection != LEFT) {
+		return RIGHT;
 	}
+	return lastDirection;
 }
