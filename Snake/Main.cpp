@@ -11,10 +11,12 @@
 #include "Board.h"
 
 #include "Player.h"
+/// <summary>
+/// Punto de entrada y bucle principal del juego.
+/// </summary>
 void main() {
     //inicializar random
     srand(time(NULL));
-
     bool bGameOver = false;
     short score = 0;
     short lastDirection = RIGHT; //1=arriba, 2=abajo, 3=izquierda, 4=derecha
@@ -30,12 +32,13 @@ void main() {
             lastDirection = CheckKey(lastDirection);
         }
 
+        MovePlayer(player, lastDirection);
+
         //Imprimir pantalla
         system("cls");
-        PrintBoard(score, applePosition);
+        PrintBoard(score, applePosition, player);
 
         //Sleep main thread to control game speed execution
         std::this_thread::sleep_for(std::chrono::milliseconds(FRAME_RATE));
-        //CheckMovement();
     }
 }

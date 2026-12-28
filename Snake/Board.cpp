@@ -1,4 +1,5 @@
 #include <iostream>
+#include <algorithm>
 #include <stdlib.h>
 #include <time.h>
 #include "Board.h"
@@ -7,9 +8,10 @@
 
 
 /// <summary>
-/// Funcion que imprime por pantalla el tablero.
+/// Funcion que imprime por pantalla el tablero, la manzana y el jugador.
 /// </summary>
-void PrintBoard(short score, std::pair<short, short> applePosition) {
+/// <param name="player">Posiciones de los segmentos del jugador.</param>
+void PrintBoard(short score, std::pair<short, short> applePosition, const std::vector<Position>& player) {
 	//TextConstants
 	const std::string HORIZONTAL_BORDER = "-";
 	const std::string VERTICAL_BORDER = "|";
@@ -25,6 +27,9 @@ void PrintBoard(short score, std::pair<short, short> applePosition) {
 			}
 			else if (j == 0 || j == WIDTH - 1) {
 				std::cout << VERTICAL_BORDER;
+			}
+			else if (std::find(player.begin(), player.end(), Position{ i, j }) != player.end()) {
+				std::cout << "X";
 			}
 			else if (applePosition.first == i && applePosition.second == j) {
 				std::cout << "O";
