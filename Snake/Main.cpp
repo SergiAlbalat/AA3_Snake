@@ -16,14 +16,22 @@ void main() {
 
     bool bGameOver = false;
     short score = 0;
+    short lastDirection = RIGHT; //1=arriba, 2=abajo, 3=izquierda, 4=derecha
     std::pair<short, short> applePosition;
 
     applePosition = GetBoardRandomPosition();
 
     //While game is not over execute game loop
     while (!bGameOver) {
+        //Detectar input del jugador
+        if (CheckMovement()) {
+            lastDirection = CheckKey(lastDirection);
+        }
+
+        //Imprimir pantalla
         system("cls");
         PrintBoard(score, applePosition);
+
         //Sleep main thread to control game speed execution
         std::this_thread::sleep_for(std::chrono::milliseconds(FRAME_RATE));
         //CheckMovement();
