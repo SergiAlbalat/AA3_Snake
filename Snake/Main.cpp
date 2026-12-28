@@ -15,13 +15,15 @@ void main() {
     srand(time(NULL));
 
     bool bGameOver = false;
+    short score = 0;
     std::pair<short, short> applePosition;
+
     applePosition = GetBoardRandomPosition();
 
     //While game is not over execute game loop
     while (!bGameOver) {
         system("cls");
-        PrintBoard(applePosition);
+        PrintBoard(score, applePosition);
         //Sleep main thread to control game speed execution
         std::this_thread::sleep_for(std::chrono::milliseconds(FRAME_RATE));
         //CheckMovement();
