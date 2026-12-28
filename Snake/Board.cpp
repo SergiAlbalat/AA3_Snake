@@ -9,10 +9,14 @@
 /// <summary>
 /// Funcion que imprime por pantalla el tablero.
 /// </summary>
-void PrintBoard(std::pair<short, short> applePosition) {
+void PrintBoard(short score, std::pair<short, short> applePosition) {
 	//TextConstants
 	const std::string HORIZONTAL_BORDER = "-";
 	const std::string VERTICAL_BORDER = "|";
+
+	//ScorePrint
+	std::cout << "Score: " << score << std::endl;
+
 	//BoardPrint
 	for (short i = 0; i < HEIGHT; i++) {
 		for (short j = 0; j < WIDTH; j++) {
