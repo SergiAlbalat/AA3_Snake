@@ -147,6 +147,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Board.h" />
+    <ClInclude Include="Config.h" />
     <ClInclude Include="Keyboard.h" />
     <ClInclude Include="Movement.h" />
     <ClInclude Include="Player.h" />

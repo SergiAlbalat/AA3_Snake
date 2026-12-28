@@ -1,9 +1,6 @@
-#include <iostream>
-#include <list>
 #include "Player.h"
-void Player() {
-	std::list<char> player;
-	player.push_back('X'); // Head
-	player.push_back('x'); // Body
-	player.push_back('x'); // Body
+
+void InitializePlayer(Player& player) {
+    player.segments.clear();
+	const short centerX = 10; // Center X position of the board
 }
