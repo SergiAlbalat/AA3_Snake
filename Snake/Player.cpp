@@ -1,4 +1,6 @@
 #include <iostream>
+#include <algorithm>
+#include <iterator>
 #include "Player.h"
 #include "Config.h"
 #include "Board.h"
@@ -16,6 +18,13 @@ void InitializePlayer(std::vector<Position>& player) {
 	player.push_back({ centerY, centerX - 1 }); // Body
 	player.push_back({ centerY, centerX - 2 }); // Body
 }
+
+/// <summary>
+/// Comprueba si la siguiente posicion del jugador coincide con una pared o con su cuerpo, excluyendo la cola.
+/// </summary>
+/// <param name="player">Vector con las posiciones de los segmentos del jugador.</param>
+/// <param name="lastDirection">Direccion actual del jugador.</param>
+/// <returns>True si la siguiente posicion es una pared o un segmento del cuerpo; en caso contrario, false.</returns>
 bool CheckNextPosition(const std::vector<Position>& player, short lastDirection) {
 	if (player.empty()) {
 		return false;
@@ -39,7 +48,17 @@ bool CheckNextPosition(const std::vector<Position>& player, short lastDirection)
 		return false;
 	}
 
-	return CheckBorderPosition(nextPosition);
+	if (CheckBorderPosition(nextPosition)) {
+		return true;
+	}
+
+	if (player.size() > 2) {
+		const auto bodyBegin = std::next(player.begin());
+		const auto bodyEnd = std::next(player.end(), -1);
+		return std::find(bodyBegin, bodyEnd, nextPosition) != bodyEnd;
+	}
+
+	return false;
 }
 
 /// <summary>
