@@ -7,4 +7,4 @@
 void PrintBoard(short, std::pair<short, short>, const std::vector<Position>&);
 std::pair<short, short> GetBoardCenter();
 bool CheckBorderPosition(std::pair<short, short>);
-std::pair<short, short> GetBoardRandomPosition();
+std::pair<short, short> GetNewApplePosition(const std::vector<Position> player);

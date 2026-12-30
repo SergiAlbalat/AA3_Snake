@@ -22,10 +22,11 @@ void main() {
     short score = 0;
     short lastDirection = RIGHT; //1=arriba, 2=abajo, 3=izquierda, 4=derecha
     std::pair<short, short> applePosition;
-    applePosition = GetBoardRandomPosition();
-    std::vector<Position> player;
 
+    std::vector<Position> player;
     InitializePlayer(player);
+
+    applePosition = GetNewApplePosition(player);
 
     //While game is not over execute game loop
     while (!bGameOver) {
@@ -42,6 +43,8 @@ void main() {
         //MoverJugador
         if (GetNextPosition(player[0], lastDirection) == applePosition) {
             PlayerGrow(player, lastDirection);
+            applePosition = GetNewApplePosition(player);
+            score++;
         }
         else {
             MovePlayer(player, lastDirection);
