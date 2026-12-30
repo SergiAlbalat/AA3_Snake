@@ -16,6 +16,31 @@ void InitializePlayer(std::vector<Position>& player) {
 	player.push_back({ centerY, centerX - 1 }); // Body
 	player.push_back({ centerY, centerX - 2 }); // Body
 }
+bool CheckNextPosition(const std::vector<Position>& player, short lastDirection) {
+	if (player.empty()) {
+		return false;
+	}
+
+	Position nextPosition = player[0];
+	switch (lastDirection) {
+	case UP:
+		nextPosition.first--;
+		break;
+	case DOWN:
+		nextPosition.first++;
+		break;
+	case LEFT:
+		nextPosition.second--;
+		break;
+	case RIGHT:
+		nextPosition.second++;
+		break;
+	default:
+		return false;
+	}
+
+	return CheckBorderPosition(nextPosition);
+}
 
 /// <summary>
 /// Desplaza al jugador segun la ultima direccion recibida.
