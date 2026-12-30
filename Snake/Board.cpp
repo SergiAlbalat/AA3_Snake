@@ -13,8 +13,11 @@
 /// <param name="player">Posiciones de los segmentos del jugador.</param>
 void PrintBoard(short score, std::pair<short, short> applePosition, const std::vector<Position>& player) {
 	//TextConstants
-	const std::string HORIZONTAL_BORDER = "-";
-	const std::string VERTICAL_BORDER = "|";
+	const char HORIZONTAL_BORDER = '-';
+	const char VERTICAL_BORDER = '|';
+	const char APPLE = 'O';
+	const char SNAKEHEAD = 'X';
+	const char SNAKEBODY = 'x';
 
 	//ScorePrint
 	std::cout << "Score: " << score << std::endl;
@@ -28,11 +31,14 @@ void PrintBoard(short score, std::pair<short, short> applePosition, const std::v
 			else if (j == 0 || j == WIDTH - 1) {
 				std::cout << VERTICAL_BORDER;
 			}
-			else if (std::find(player.begin(), player.end(), Position{ i, j }) != player.end()) {
-				std::cout << "X";
+			else if (player.front() == Position{ i, j }) {
+				std::cout << SNAKEHEAD;
+			}
+			else if (std::find(std::next(player.begin()), player.end(), Position{ i, j }) != player.end()) {
+				std::cout << SNAKEBODY;
 			}
 			else if (applePosition.first == i && applePosition.second == j) {
-				std::cout << "O";
+				std::cout << APPLE;
 			}
 			else {
 				std::cout << " ";
