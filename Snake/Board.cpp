@@ -34,7 +34,7 @@ void PrintBoard(short score, std::pair<short, short> applePosition, const std::v
 			else if (player.front() == Position{ i, j }) {
 				std::cout << SNAKEHEAD;
 			}
-			else if (std::find(std::next(player.begin()), player.end(), Position{ i, j }) != player.end()) {
+			else if (std::find(std::next(player.begin()), player.end(), Position{ i, j }) != player.end()) { //(cppreference, s.f.)
 				std::cout << SNAKEBODY;
 			}
 			else if (applePosition.first == i && applePosition.second == j) {
