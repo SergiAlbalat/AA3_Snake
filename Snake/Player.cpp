@@ -10,8 +10,8 @@
 void InitializePlayer(std::vector<Position>& player) {
     player.clear();
 	Position center = GetBoardCenter();
-	short centerX = center.first;
-	short centerY = center.second;
+	short centerX = center.second;
+	short centerY = center.first;
 	player.push_back({ centerY, centerX }); // Head
 	player.push_back({ centerY, centerX - 1 }); // Body
 	player.push_back({ centerY, centerX - 2 }); // Body
@@ -31,7 +31,7 @@ void MovePlayer(std::vector<Position>& player, short lastDirection) {
 		return;
 	}
 
-	for (short i = static_cast<short>(player.size()) - 1; i > 0; i--) {
+	for (short i = player.size() - 1; i > 0; i--) {
 		player[i] = player[i - 1];
 	}
 
