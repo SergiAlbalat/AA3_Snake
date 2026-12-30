@@ -1,6 +1,7 @@
 #include <iostream>
 #include "Player.h"
 #include "Config.h"
+#include "Board.h"
 
 /// <summary>
 /// Inicializa la posicion de la cabeza y del cuerpo del jugador en el centro del tablero.
@@ -8,14 +9,12 @@
 /// <param name="player">Vector donde se almacenan las posiciones del jugador.</param>
 void InitializePlayer(std::vector<Position>& player) {
     player.clear();
-	const short centerX = WIDTH / 2; // temporal (waiting for getBoradCenterX() function)
-	const short centerY = HEIGHT / 2; // temporal (waiting for getBoradCenterX() function)
+	Position center = GetBoardCenter();
+	short centerX = center.first;
+	short centerY = center.second;
 	player.push_back({ centerY, centerX }); // Head
-	player.push_back({ centerY, static_cast<short>(centerX - 1) }); // Body
-	player.push_back({ centerY, static_cast<short>(centerX - 2) }); // Body
-	for (short i = 0; i < player.size(); i++) {
-		std::cout << "Player Position: (" << player[i].first << ", " << player[i].second << ")" << std::endl;
-	}
+	player.push_back({ centerY, centerX - 1 }); // Body
+	player.push_back({ centerY, centerX - 2 }); // Body
 }
 
 /// <summary>

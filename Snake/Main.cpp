@@ -32,6 +32,7 @@ void main() {
             lastDirection = CheckKey(lastDirection);
         }
 
+        //MoverJugador
         MovePlayer(player, lastDirection);
 
         //Imprimir pantalla
