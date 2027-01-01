@@ -19,6 +19,24 @@ void InitializePlayer(std::vector<Position>& player) {
 	player.push_back({ centerY, centerX - 2 }); // Body
 }
 
+Position GetNextPosition(Position currentPosition, short lastDirection) {
+	switch (lastDirection) {
+	case UP:
+		currentPosition.first--;
+		break;
+	case DOWN:
+		currentPosition.first++;
+		break;
+	case LEFT:
+		currentPosition.second--;
+		break;
+	case RIGHT:
+		currentPosition.second++;
+		break;
+	}
+	return currentPosition;
+}
+
 /// <summary>
 /// Comprueba si la siguiente posicion del jugador coincide con una pared o con su cuerpo, excluyendo la cola.
 /// </summary>
@@ -79,18 +97,30 @@ void MovePlayer(std::vector<Position>& player, short lastDirection) {
 		player[i] = player[i - 1];
 	}
 
-	switch (lastDirection) {
-	case UP:
-		player[0].first--;
-		break;
-	case DOWN:
-		player[0].first++;
-		break;
-	case LEFT:
-		player[0].second--;
-		break;
-	case RIGHT:
-		player[0].second++;
-		break;
+	player[0] = GetNextPosition(player[0], lastDirection);
+}
+
+/// <summary>
+/// Desplaza al jugador segun la ultima direccion recibida añadiendo un segmento nuevo al final.
+/// </summary>
+/// <param name="player">Vector con las posiciones de los segmentos del jugador.</param>
+/// <param name="lastDirection">Ultima direccion valida del jugador.</param>
+void PlayerGrow(std::vector<Position>& player, short lastDirection) {
+	if (player.empty()) {
+		return;
 	}
+
+	if (lastDirection < UP || lastDirection > RIGHT) {
+		return;
+	}
+
+	//Añadir una posicion extra igual a la cola del jugador
+	player.push_back(player.back());
+
+	//Mover el resto del cuerpo adaptandolo a la nueva cola
+	for (short i = player.size() - 2; i > 0; i--) {
+		player[i] = player[i - 1];
+	}
+
+	player[0] = GetNextPosition(player[0], lastDirection);
 }

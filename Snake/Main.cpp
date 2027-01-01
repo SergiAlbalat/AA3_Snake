@@ -9,22 +9,25 @@
 #include "Keyboard.h"
 #include "Config.h"
 #include "Board.h"
-
 #include "Player.h"
+
 /// <summary>
 /// Punto de entrada y bucle principal del juego.
 /// </summary>
 void main() {
     //inicializar random
     srand(time(NULL));
+
     bool bGameOver = false;
     short score = 0;
     short lastDirection = RIGHT; //1=arriba, 2=abajo, 3=izquierda, 4=derecha
     std::pair<short, short> applePosition;
 
-    applePosition = GetBoardRandomPosition();
     std::vector<Position> player;
     InitializePlayer(player);
+
+    applePosition = GetNewApplePosition(player);
+
     //While game is not over execute game loop
     while (!bGameOver) {
         //Detectar input del jugador
@@ -32,8 +35,20 @@ void main() {
             lastDirection = CheckKey(lastDirection);
         }
 
+        //Detectar GameOver
+        if (CheckNextPosition) {
+            
+        }
+
         //MoverJugador
-        MovePlayer(player, lastDirection);
+        if (GetNextPosition(player[0], lastDirection) == applePosition) {
+            PlayerGrow(player, lastDirection);
+            applePosition = GetNewApplePosition(player);
+            score++;
+        }
+        else {
+            MovePlayer(player, lastDirection);
+        }
 
         //Imprimir pantalla
         system("cls");
