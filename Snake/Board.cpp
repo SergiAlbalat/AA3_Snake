@@ -70,18 +70,25 @@ bool CheckBorderPosition(std::pair<short, short> coords) {
 	return (!NumberInRange(coords.first, 1, HEIGHT - 2) || !NumberInRange(coords.second, 1, WIDTH - 2));
 }
 
-/// <summary>
-/// Funcion para obtener una posicion aleatoria del tablero
-/// </summary>
-/// <returns>Coordenadas de la posicion obtenida</returns>
-std::pair<short, short> GetBoardRandomPosition() {
+std::pair<short, short> GetNewApplePosition(const std::vector<Position> player) {
 
-	std::pair<short, short> coords;
-	
-	do {
-		coords.first = rand() % HEIGHT;
-		coords.second = rand() % WIDTH;
-	} while (CheckBorderPosition(coords)); //Para controlar que la posicion no es un borde
+	//Inicializar variable para contener todas las casillas vacias
+	std::vector<Position> freeCells;
 
-	return coords;
+	//Guardar cada casilla vacia
+	for (short i = 1; i < HEIGHT - 1; i++) {
+		for (short j = 1; j < WIDTH - 1; j++) {
+			Position currentPosition = { i, j };
+
+			if (std::find(player.begin(), player.end(), currentPosition) == player.end()) {
+				freeCells.push_back(currentPosition);
+			}
+		}
+	}
+
+	//Obtener casilla random entre todas las casillas vacias
+	std::pair<short, short> newPosition;
+
+	newPosition = freeCells[rand() % freeCells.size()];
+	return newPosition;
 }
