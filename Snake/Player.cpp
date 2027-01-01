@@ -1,4 +1,6 @@
 #include <iostream>
+#include <algorithm>
+#include <iterator>
 #include "Player.h"
 #include "Config.h"
 #include "Board.h"
@@ -35,30 +37,23 @@ Position GetNextPosition(Position currentPosition, short lastDirection) {
 	return currentPosition;
 }
 
+/// <summary>
+/// Comprueba si la siguiente posicion del jugador coincide con una pared o con su cuerpo, excluyendo la cola.
+/// </summary>
+/// <param name="player">Vector con las posiciones de los segmentos del jugador.</param>
+/// <param name="lastDirection">Direccion actual del jugador.</param>
+/// <returns>True si la siguiente posicion es una pared o un segmento del cuerpo; en caso contrario, false.</returns>
 bool CheckNextPosition(const std::vector<Position>& player, short lastDirection) {
-	if (player.empty()) {
+	//Prevenir error si player no esta inicializado
+	if (player.empty()){
 		return false;
 	}
 
-	Position nextPosition = player[0];
-	switch (lastDirection) {
-	case UP:
-		nextPosition.first--;
-		break;
-	case DOWN:
-		nextPosition.first++;
-		break;
-	case LEFT:
-		nextPosition.second--;
-		break;
-	case RIGHT:
-		nextPosition.second++;
-		break;
-	default:
-		return false;
-	}
+	//Guardar las coordenadas de la siguiente posicion en la que la serpiente ira
+	Position nextPosition = GetNextPosition(player[0], lastDirection);
 
-	return CheckBorderPosition(nextPosition);
+	//Devolver el resultado de si la siguiente posicion esta fuera del tablero o en una posicion ocupada por la serpiente(menos su cola porque por el movimiento la evitara y la cabeza ya que esta se encuentra en la casilla anterior)
+	return CheckBorderPosition(nextPosition) || std::find(std::next(player.begin()), std::prev(player.end()), nextPosition) != std::prev(player.end());
 }
 
 /// <summary>
