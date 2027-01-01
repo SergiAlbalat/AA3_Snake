@@ -28,7 +28,7 @@ void main() {
 
     applePosition = GetNewApplePosition(player);
 
-    //While game is not over execute game loop
+    //Game Loop
     while (!bGameOver) {
         //Detectar input del jugador
         if (CheckMovement()) {
@@ -36,8 +36,8 @@ void main() {
         }
 
         //Detectar GameOver
-        if (CheckNextPosition) {
-            
+        if (CheckNextPosition(player, lastDirection)) {
+            bGameOver = true;
         }
 
         //MoverJugador

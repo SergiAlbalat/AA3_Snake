@@ -65,7 +65,7 @@ std::pair<short, short> GetBoardCenter() {
 /// Funcion que comprueba si una posicion del tablero esta en el borde.
 /// </summary>
 /// <param name="coords">Coordenadas que debe comprobar</param>
-/// <returns>Resultado de la comprovacion</returns>
+/// <returns>Resultado de la comprovacion: True si es fuera del tablero. False si es dentro del tablero</returns>
 bool CheckBorderPosition(std::pair<short, short> coords) {
 	return (!NumberInRange(coords.first, 1, HEIGHT - 2) || !NumberInRange(coords.second, 1, WIDTH - 2));
 }
